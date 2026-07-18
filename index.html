@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProTrade - Live Trading</title>
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-database-compat.js"></script>
+    <!-- QR Code Generator -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        body { margin: 0; background: #0b0e14; color: white; font-family: 'Segoe UI', sans-serif; }
+        #app-container { max-width: 500px; margin: auto; padding: 10px; }
+        #chart-area { height: 300px; background: #1a1e26; border-radius: 10px; display: flex; align-items: flex-end; overflow: hidden; padding: 5px; }
+        .bar { flex: 1; background: #00ff00; margin: 0 1px; transition: height 0.3s; }
+        .ui-panel { margin-top: 20px; text-align: center; }
+        .btn { padding: 15px 40px; margin: 10px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        .buy { background: #00c087; color: white; }
+        .sell { background: #ff4d4d; color: white; }
+        #qr-section { display: none; background: white; padding: 20px; color: black; }
+        #admin-btn { position: fixed; bottom: 10px; right: 10px; width: 30px; height: 30px; background: red; border-radius: 50%; }
+    </style>
+</head>
+<body>
+
+<div id="app-container">
+    <div id="chart-area"></div>
+    <div class="ui-panel">
+        <h3>Balance: ₹<span id="bal">0</span></h3>
+        <button class="btn buy" onclick="trade('UP')">UP (BUY)</button>
+        <button class="btn sell" onclick="trade('DOWN')">DOWN (SELL)</button>
+        <div style="margin-top:20px;">
+            <button onclick="showDeposit()">Deposit</button>
+            <button onclick="showWithdraw()">Withdraw</button>
+        </div>
+    </div>
+    <div id="qr-section"></div>
+</div>
+
+<div id="admin-btn" onclick="checkAdmin()"></div>
+
+<script>
+    // Firebase Config
+    const firebaseConfig = {
+        apiKey: "AIzaSyDb6B5ApA4W-wwk9tuoyl2rBkxpUideN2s",
+        authDomain: "business-mart-ce95b.firebaseapp.com",
+        databaseURL: "https://business-mart-ce95b-default-rtdb.firebaseio.com",
+        projectId: "business-mart-ce95b",
+        storageBucket: "business-mart-ce95b.firebasestorage.app",
+        messagingSenderId: "170861890839",
+        appId: "1:170861890839:web:a4b5f76880e451f4533b52"
+    };
+    firebase.initializeApp(firebaseConfig);
+
+    // Live Chart Animation
+    setInterval(() => {
+        const chart = document.getElementById('chart-area');
+        chart.innerHTML = '';
+        for(let i=0; i<40; i++) {
+            let b = document.createElement('div');
+            b.className = 'bar';
+            b.style.height = (Math.random() * 200 + 50) + 'px';
+            chart.appendChild(b);
+        }
+    }, 1000);
+
+    // Deposit System with QR
+    function showDeposit() {
+        document.getElementById('qr-section').style.display = 'block';
+        document.getElementById('qr-section').innerHTML = '<h4>Scan to Pay</h4><div id="qrcode"></div>';
+        new QRCode(document.getElementById("qrcode"), "upi://pay?pa=8343088730@ybl&pn=TradingApp");
+    }
+
+    // Admin Control
+    function checkAdmin() {
+        let p = prompt("Enter Admin Password:");
+        if(p === "78764825500") alert("Admin Panel Unlocked!");
+    }
+
+    function trade(type) { alert("Trade placed: " + type); }
+</script>
+</body>
+</html>
